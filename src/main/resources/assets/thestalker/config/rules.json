@@ -1,0 +1,27 @@
+{
+  "_comment": "All tunables live here. Copy this file to config/thestalker/rules.json in the game dir to override without rebuilding. Numbers chosen to be felt within minutes but never spiral (see DESIGN.md rails).",
+  "first_spawn_day": 3,
+  "spawn_min_distance": 60,
+  "spawn_max_distance": 110,
+  "no_spawn_within": 24,
+  "ping_stale_seconds_to_search": 25,
+  "sneak_hide_radius": 20,
+  "lost_sight_seconds_to_search": 8,
+  "grace_after_player_respawn_seconds": 10,
+  "steal_count": 2,
+  "steal_priority": [
+    "minecraft:netherite_ingot", "minecraft:ender_pearl", "minecraft:diamond",
+    "minecraft:golden_apple", "minecraft:blaze_rod", "minecraft:obsidian",
+    "minecraft:gold_block", "minecraft:diamond_pickaxe", "minecraft:iron_ingot",
+    "minecraft:bread"
+  ],
+  "habit_sample_seconds": 5,
+  "habit_patrol_top": 3,
+  "block_break_blacklist": [
+    "minecraft:obsidian", "minecraft:crying_obsidian", "minecraft:chest",
+    "minecraft:trapped_chest", "minecraft:barrel", "minecraft:shulker_box",
+    "minecraft:ender_chest", "minecraft:bedrock", "minecraft:spawner"
+  ],
+  "apex_defeat_ends_challenge": true,
+  "fight_window_seconds": 60
+}

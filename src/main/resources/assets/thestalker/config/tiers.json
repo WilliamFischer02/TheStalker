@@ -1,0 +1,12 @@
+{
+  "_comment": "One entry per tier, index 0 = Tier 1. Killing The Stalker advances it to the next tier after the cooldown. Tier 7 is the Apex — kill it and the challenge is won. Copy to config/thestalker/tiers.json to tune live.",
+  "tiers": [
+    { "name": "The Shadow",   "hp": 30,  "speed": 0.27, "damage": 4,  "ping_seconds": 45, "respawn_cooldown_min": 20, "break_budget": 0,  "perk_slots": 0 },
+    { "name": "The Prowler",  "hp": 44,  "speed": 0.29, "damage": 5,  "ping_seconds": 38, "respawn_cooldown_min": 18, "break_budget": 0,  "perk_slots": 1 },
+    { "name": "The Tracker",  "hp": 60,  "speed": 0.31, "damage": 6,  "ping_seconds": 32, "respawn_cooldown_min": 16, "break_budget": 6,  "perk_slots": 1 },
+    { "name": "The Butcher",  "hp": 80,  "speed": 0.33, "damage": 8,  "ping_seconds": 26, "respawn_cooldown_min": 14, "break_budget": 10, "perk_slots": 2 },
+    { "name": "The Revenant", "hp": 104, "speed": 0.35, "damage": 9,  "ping_seconds": 21, "respawn_cooldown_min": 12, "break_budget": 14, "perk_slots": 2 },
+    { "name": "The Nightmare","hp": 130, "speed": 0.37, "damage": 11, "ping_seconds": 16, "respawn_cooldown_min": 10, "break_budget": 18, "perk_slots": 3 },
+    { "name": "THE APEX",     "hp": 160, "speed": 0.40, "damage": 13, "ping_seconds": 12, "respawn_cooldown_min": 8,  "break_budget": 24, "perk_slots": 3 }
+  ]
+}
