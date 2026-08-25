@@ -88,7 +88,9 @@ dist\TheStalker-0.1.0-mc26.1.1.zip          <- the same, zipped, for sharing
 Useful flags: `--dry-run` (resolve versions, don't build), `--list` (show Minecraft versions Fabric
 supports), `--loader` / `--api` / `--loom` / `--range` (override any resolved version).
 
-**Plain Gradle** if you'd rather not use the script:
+**Plain Gradle** if you'd rather not use the script — and the fastest route if you already have
+Fabric API, since it builds straight from the versions pinned in `gradle.properties` without
+re-resolving anything over the network:
 
 ```powershell
 .\gradlew build
@@ -99,6 +101,16 @@ With plain Gradle you have to download Fabric API yourself (see step 4).
 
 > There is no `remapJar` step: Minecraft 26.1+ ships unobfuscated, so the plain `jar` output is the
 > shippable artifact.
+
+### The repo never contains a built jar
+
+`build/` and `dist/` are in `.gitignore`, so a jar you built on one machine is **not** in the repo and
+does not follow a `git clone` to another one. The only `.jar` tracked here is
+`gradle/wrapper/gradle-wrapper.jar`, which is Gradle's own bootstrap file — not the mod.
+
+Moving to a new machine means either copying `build\libs\thestalker-0.1.0.jar` off the old one, or
+cloning and running `.\gradlew build` again. First build on a fresh machine takes a few minutes
+because Gradle, Loom and the Minecraft dependencies download; after that it is seconds.
 
 ## Step 3 — Install Fabric Loader
 
