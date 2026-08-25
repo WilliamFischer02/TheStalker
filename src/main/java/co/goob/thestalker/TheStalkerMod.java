@@ -8,8 +8,11 @@ package co.goob.thestalker;
 import co.goob.thestalker.core.Rules;
 import co.goob.thestalker.core.TierTable;
 import co.goob.thestalker.mc.Controller;
+import co.goob.thestalker.mc.config.Preset;
+import co.goob.thestalker.mc.config.SettingsManager;
 import co.goob.thestalker.mc.StalkerEntity;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -19,12 +22,13 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
@@ -37,6 +41,8 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TheStalkerMod implements ModInitializer {
 
@@ -53,10 +59,26 @@ public class TheStalkerMod implements ModInitializer {
         if (tiers == null) throw new IllegalStateException("[thestalker] tiers.json failed to load");
         CONTROLLER = new Controller(rules, tiers);
 
+        // Settings layer: rules.json/tiers.json stay the authored base; the
+        // screen's knobs are re-derived on top of a fresh reload every apply.
+        SettingsManager.init(
+                FabricLoader.getInstance().getConfigDir().resolve(MOD_ID).resolve("settings.json"),
+                loadJson("presets.json", Preset::load, new ArrayList<Preset>()),
+                () -> loadJson("rules.json", Rules::load, new Rules()),
+                () -> loadJson("tiers.json", TierTable::load, null),
+                applied -> {
+                    CONTROLLER.setBehaviour(applied.maxFallBlocks(),
+                            applied.breakDoors(), applied.retreatPercent(),
+                            applied.enabled());
+                    CONTROLLER.applyConfig(applied.rules(), applied.tiers(),
+                            applied.startingTier());
+                });
+        SettingsManager.apply();
+
         // ---- entity registration ----
         // ADAPTER-NOTE: 26.x EntityType.Builder#build takes the ResourceKey; older
         // takes a String. Keep whichever variant compiles; sizes are w=0.6 h=1.95.
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(MOD_ID, "stalker");
+        Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, "stalker");
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id);
         STALKER = Registry.register(BuiltInRegistries.ENTITY_TYPE, id,
                 EntityType.Builder.<StalkerEntity>of(StalkerEntity::new, MobCategory.MONSTER)
@@ -66,6 +88,8 @@ public class TheStalkerMod implements ModInitializer {
 
         // ---- lifecycle + tick ----
         ServerLifecycleEvents.SERVER_STARTED.register(CONTROLLER::onServerStarted);
+        // Runs after the controller has loaded state, so starting-tier can apply.
+        ServerLifecycleEvents.SERVER_STARTED.register(srv -> SettingsManager.apply());
         ServerLifecycleEvents.SERVER_STOPPING.register(s -> CONTROLLER.onServerStopping());
         ServerTickEvents.END_SERVER_TICK.register(CONTROLLER::tick);
 
@@ -86,7 +110,7 @@ public class TheStalkerMod implements ModInitializer {
         // ---- commands: /stalker status|spawn|despawn|reset|tier <n> ----
         CommandRegistrationCallback.EVENT.register((dispatcher, access, env) ->
             dispatcher.register(Commands.literal("stalker")
-                .requires(src -> src.hasPermission(2))
+                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)) // 26.x: int levels -> PermissionCheck
                 .then(Commands.literal("status").executes(ctx -> {
                     ctx.getSource().sendSuccess(() -> Component.literal(CONTROLLER.cmdStatus()), false);
                     return 1;
@@ -105,12 +129,46 @@ public class TheStalkerMod implements ModInitializer {
                     ctx.getSource().sendSuccess(() -> Component.literal("Stalker state wiped: Tier 1, no perks, no memory."), false);
                     return 1;
                 }))
+                .then(Commands.literal("settings").executes(ctx -> {
+                    ctx.getSource().sendSuccess(() -> Component.literal(cmdSettings()), false);
+                    return 1;
+                }))
+                .then(Commands.literal("preset").then(Commands.argument("id", StringArgumentType.word())
+                    .suggests((ctx, builder) -> {
+                        List<String> ids = new ArrayList<>();
+                        for (Preset p : SettingsManager.presets()) ids.add(p.id);
+                        return SharedSuggestionProvider.suggest(ids, builder);
+                    })
+                    .executes(ctx -> {
+                        String presetId = StringArgumentType.getString(ctx, "id");
+                        if (!SettingsManager.selectPreset(presetId)) {
+                            ctx.getSource().sendFailure(Component.literal("No such preset: " + presetId));
+                            return 0;
+                        }
+                        SettingsManager.save();
+                        SettingsManager.apply();
+                        ctx.getSource().sendSuccess(() -> Component.literal(cmdSettings()), true);
+                        return 1;
+                    })))
                 .then(Commands.literal("tier").then(Commands.argument("n", IntegerArgumentType.integer(1))
                     .executes(ctx -> {
                         CONTROLLER.cmdSetTier(IntegerArgumentType.getInteger(ctx, "n"));
                         ctx.getSource().sendSuccess(() -> Component.literal(CONTROLLER.cmdStatus()), false);
                         return 1;
                     })))));
+    }
+
+    /** One-line summary of the active challenge settings. */
+    private static String cmdSettings() {
+        var s = SettingsManager.current();
+        return "Preset: " + s.preset
+                + " | hp " + s.healthPercent + "% dmg " + s.damagePercent + "% spd " + s.speedPercent + "%"
+                + " | search " + s.pingPercent + "%"
+                + " | day " + s.firstSpawnDay + " startTier " + s.startingTier
+                + " | sneak " + s.sneakHideRadius + " grace " + s.graceSeconds + "s"
+                + " | steal " + (s.theftEnabled ? s.stealCount : 0)
+                + " | breaking " + (s.blockBreakingEnabled ? "on" : "off")
+                + " | apexEnds " + (s.apexEndsChallenge ? "on" : "off");
     }
 
     /** Bundled asset with config-dir override: config/thestalker/<name> wins. */
@@ -136,7 +194,7 @@ public class TheStalkerMod implements ModInitializer {
     }
 
     public static ItemStack stackFor(String id) {
-        var item = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(id));
+        var item = BuiltInRegistries.ITEM.getOptional(Identifier.parse(id));
         return item.map(ItemStack::new).orElse(ItemStack.EMPTY);
     }
 

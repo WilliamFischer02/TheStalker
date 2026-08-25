@@ -1,0 +1,910 @@
+Starting a Gradle Daemon, 1 incompatible Daemon could not be reused, use --status for details
+
+> Configure project :
+Fabric Loom: 1.17.19
+Previous process has disowned the lock due to abrupt termination.
+Found existing cache lock file (ACQUIRED_PREVIOUS_OWNER_DISOWNED), rebuilding loom cache. This may have been caused by a failed or canceled build.
+
+> Task :compileJava
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:24: error: cannot find symbol
+import net.minecraft.world.entity.animal.IronGolem;
+                                        ^
+  symbol:   class IronGolem
+  location: package net.minecraft.world.entity.animal
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:26: error: cannot find symbol
+import net.minecraft.world.entity.monster.Zombie;
+                                         ^
+  symbol:   class Zombie
+  location: package net.minecraft.world.entity.monster
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:38: error: cannot find symbol
+public class StalkerEntity extends Zombie {
+                                   ^
+  symbol: class Zombie
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:50: error: cannot find symbol
+    public StalkerEntity(EntityType<? extends Zombie> type, Level level) {
+                                              ^
+  symbol:   class Zombie
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerHud.java:12: error: cannot find symbol
+import net.minecraft.client.gui.GuiGraphics;
+                               ^
+  symbol:   class GuiGraphics
+  location: package net.minecraft.client.gui
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerHud.java:23: error: cannot find symbol
+    public static void render(GuiGraphics g) {
+                              ^
+  symbol:   class GuiGraphics
+  location: class StalkerHud
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\TheStalkerClient.java:10: error: cannot find symbol
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+                                                  ^
+  symbol:   class HudRenderCallback
+  location: package net.fabricmc.fabric.api.client.rendering.v1
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\TheStalkerMod.java:27: error: cannot find symbol
+import net.minecraft.resources.ResourceLocation;
+                              ^
+  symbol:   class ResourceLocation
+  location: package net.minecraft.resources
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:77: error: x has private access in ChunkPos
+            state.noteHabitChunk(player.chunkPosition().x, player.chunkPosition().z);
+                                                       ^
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:77: error: z has private access in ChunkPos
+            state.noteHabitChunk(player.chunkPosition().x, player.chunkPosition().z);
+                                                                                 ^
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:82: error: cannot find symbol
+                && stalker.distanceTo(player) < 32) {
+                          ^
+  symbol:   method distanceTo(ServerPlayer)
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:85: error: cannot find symbol
+            if (player.getY() - stalker.getY() > 5) state.ledger.note("TOWERED");
+                                       ^
+  symbol:   method getY()
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:99: error: cannot find symbol
+            @Override public boolean stalkerAlive() { return stalker != null && stalker.isAlive(); }
+                                                                                       ^
+  symbol:   method isAlive()
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:100: error: cannot find symbol
+            @Override public int stalkerX() { return stalker == null ? 0 : stalker.getBlockX(); }
+                                                                                  ^
+  symbol:   method getBlockX()
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:101: error: cannot find symbol
+            @Override public int stalkerY() { return stalker == null ? 0 : stalker.getBlockY(); }
+                                                                                  ^
+  symbol:   method getBlockY()
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:102: error: cannot find symbol
+            @Override public int stalkerZ() { return stalker == null ? 0 : stalker.getBlockZ(); }
+                                                                                  ^
+  symbol:   method getBlockZ()
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:104: error: cannot find symbol
+                return stalker != null && player != null && stalker.hasLineOfSight(player)
+                                                                   ^
+  symbol:   method hasLineOfSight(ServerPlayer)
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:105: error: cannot find symbol
+                        && stalker.distanceTo(player) < 48;
+                                  ^
+  symbol:   method distanceTo(ServerPlayer)
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:112: error: cannot find symbol
+            stalker.discard();
+                   ^
+  symbol:   method discard()
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:121: error: cannot find symbol
+                spawned.setCustomName(Component.literal(spec.name)); // nameplate = tier telegraph
+                       ^
+  symbol:   method setCustomName(MutableComponent)
+  location: variable spawned of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:122: error: cannot find symbol
+                stalkerId = spawned.getUUID();
+                                   ^
+  symbol:   method getUUID()
+  location: variable spawned of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:132: error: cannot find symbol
+                if (stalker.getTarget() == null) stalker.setTarget(player);
+                           ^
+  symbol:   method getTarget()
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:132: error: cannot find symbol
+                if (stalker.getTarget() == null) stalker.setTarget(player);
+                                                        ^
+  symbol:   method setTarget(ServerPlayer)
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:133: error: cannot find symbol
+            } else if (stalker.getTarget() == player) {
+                              ^
+  symbol:   method getTarget()
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:134: error: cannot find symbol
+                stalker.setTarget(null);
+                       ^
+  symbol:   method setTarget(<null>)
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:147: error: incompatible types: Entity cannot be converted to StalkerEntity
+        return e instanceof StalkerEntity s && s.isAlive() ? s : null;
+               ^
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:147: error: cannot find symbol
+        return e instanceof StalkerEntity s && s.isAlive() ? s : null;
+                                                ^
+  symbol:   method isAlive()
+  location: variable s of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:156: error: cannot find symbol
+            ItemStack stack = TheStalkerMod.stackFor(itemId);
+                              ^
+  symbol:   variable TheStalkerMod
+  location: class Controller
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:159: error: cannot find symbol
+                        stalker.level(), stalker.getX(), stalker.getY() + 0.5, stalker.getZ(), stack));
+                                                                ^
+  symbol:   method getY()
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:159: error: cannot find symbol
+                        stalker.level(), stalker.getX(), stalker.getY() + 0.5, stalker.getZ(), stack));
+                               ^
+  symbol:   method level()
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:159: error: cannot find symbol
+                        stalker.level(), stalker.getX(), stalker.getY() + 0.5, stalker.getZ(), stack));
+                                                ^
+  symbol:   method getX()
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:159: error: cannot find symbol
+                        stalker.level(), stalker.getX(), stalker.getY() + 0.5, stalker.getZ(), stack));
+                                                                                      ^
+  symbol:   method getZ()
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:158: error: cannot find symbol
+                stalker.level().addFreshEntity(new ItemEntity(
+                       ^
+  symbol:   method level()
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:166: error: cannot find symbol
+        for (String line : brain.onStalkerDeath(stalker.level().getGameTime()))
+                                                       ^
+  symbol:   method level()
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:180: error: cannot find symbol
+                if (!s.isEmpty() && TheStalkerMod.itemId(s).equals(wanted)) {
+                                    ^
+  symbol:   variable TheStalkerMod
+  location: class Controller
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:215: error: cannot find symbol
+        if (s != null) s.discard();
+                        ^
+  symbol:   method discard()
+  location: variable s of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:52: error: cannot find symbol
+        this.setPersistenceRequired(); // never despawn naturally
+            ^
+  symbol: method setPersistenceRequired()
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:58: error: cannot find symbol
+        return Zombie.createAttributes()
+               ^
+  symbol:   variable Zombie
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:67: error: cannot find symbol
+        this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(hp);
+            ^
+  symbol: method getAttribute(Holder<Attribute>)
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:68: error: cannot find symbol
+        this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(speed);
+            ^
+  symbol: method getAttribute(Holder<Attribute>)
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:69: error: cannot find symbol
+        this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(damage);
+            ^
+  symbol: method getAttribute(Holder<Attribute>)
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:70: error: cannot find symbol
+        this.setHealth((float) hp);
+            ^
+  symbol: method setHealth(float)
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:77: error: method does not override or implement a method from a supertype
+    @Override public boolean isSunSensitive() { return false; }        // ADAPTER-NOTE: method name may differ (isSunBurnTick / shouldBurnInDay)
+    ^
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:78: error: method does not override or implement a method from a supertype
+    @Override public boolean isBaby() { return false; }
+    ^
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:79: error: method does not override or implement a method from a supertype
+    @Override protected boolean convertsInWater() { return false; }
+    ^
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:81: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:83: error: incompatible types: StalkerEntity cannot be converted to Mob
+        this.goalSelector.addGoal(0, new FloatGoal(this));
+                                                   ^
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:83: error: cannot find symbol
+        this.goalSelector.addGoal(0, new FloatGoal(this));
+            ^
+  symbol: variable goalSelector
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:84: error: incompatible types: StalkerEntity cannot be converted to PathfinderMob
+        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, true));
+                                                         ^
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:84: error: cannot find symbol
+        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, true));
+            ^
+  symbol: variable goalSelector
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:85: error: cannot find symbol
+        this.goalSelector.addGoal(3, new BrainMoveGoal());
+            ^
+  symbol: variable goalSelector
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:86: error: incompatible types: StalkerEntity cannot be converted to Mob
+        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 12.0f));
+                                                          ^
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:86: error: cannot find symbol
+        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 12.0f));
+            ^
+  symbol: variable goalSelector
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:87: error: incompatible types: StalkerEntity cannot be converted to Mob
+        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+                                                              ^
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:87: error: cannot find symbol
+        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+            ^
+  symbol: variable goalSelector
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:95: error: cannot find symbol
+            return hasMoveTarget && getTarget() == null;
+                                    ^
+  symbol:   method getTarget()
+  location: class StalkerEntity.BrainMoveGoal
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:98: error: cannot find symbol
+            getNavigation().moveTo(moveTargetX + 0.5, moveTargetY, moveTargetZ + 0.5, 1.0);
+            ^
+  symbol:   method getNavigation()
+  location: class StalkerEntity.BrainMoveGoal
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:103: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:105: error: cannot find symbol
+        super.aiStep();
+        ^
+  symbol:   variable super
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:106: error: cannot find symbol
+        if (this.level().isClientSide()) return;
+                ^
+  symbol: method level()
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:109: error: cannot find symbol
+        if (state().perks.contains(Perk.SWIFT_SWIM) && this.isInWater()) {
+                                                           ^
+  symbol: method isInWater()
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:110: error: cannot find symbol
+            Vec3 v = this.getDeltaMovement();
+                         ^
+  symbol: method getDeltaMovement()
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:111: error: cannot find symbol
+            this.setDeltaMovement(v.x * 1.35, v.y, v.z * 1.35); // ADAPTER-NOTE: or add a swim-speed attribute modifier
+                ^
+  symbol: method setDeltaMovement(double,double,double)
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:115: error: cannot find symbol
+        if (this.position().distanceToSqr(lastPos) < 0.01) stuckTicks++; else stuckTicks = 0;
+                ^
+  symbol: method position()
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:116: error: cannot find symbol
+        lastPos = this.position();
+                      ^
+  symbol: method position()
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:122: error: cannot find symbol
+                && stuckTicks > 40 && breakCooldown == 0 && (hasMoveTarget || getTarget() != null)) {
+                                                                              ^
+  symbol:   method getTarget()
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:127: error: cannot find symbol
+        LivingEntity target = getTarget();
+                              ^
+  symbol:   method getTarget()
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:129: error: cannot find symbol
+            double d = this.distanceTo(target);
+                           ^
+  symbol: method distanceTo(LivingEntity)
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:130: error: cannot find symbol
+            if (d > 4 && d < 12 && this.hasLineOfSight(target)) {
+                                       ^
+  symbol: method hasLineOfSight(LivingEntity)
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:131: error: cannot find symbol
+                Vec3 dir = target.position().subtract(this.position()).normalize();
+                                                          ^
+  symbol: method position()
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:132: error: cannot find symbol
+                this.setDeltaMovement(dir.x * 1.2, 0.55, dir.z * 1.2);
+                    ^
+  symbol: method setDeltaMovement(double,double,double)
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:138: error: cannot find symbol
+        if (state().perks.contains(Perk.PET_CLEAVER) && this.tickCount % 20 == 0) {
+                                                            ^
+  symbol: variable tickCount
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:139: error: cannot find symbol
+            var pets = this.level().getEntitiesOfClass(LivingEntity.class,
+                           ^
+  symbol: method level()
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:140: error: cannot find symbol
+                    this.getBoundingBox().inflate(8),
+                        ^
+  symbol: method getBoundingBox()
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:141: error: cannot find symbol
+                    e -> e instanceof IronGolem || (e instanceof TamableAnimal t && t.isTame()));
+                                      ^
+  symbol:   class IronGolem
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:147: error: cannot find symbol
+        int tx = getTarget() != null ? (int) getTarget().getX() : moveTargetX;
+                 ^
+  symbol:   method getTarget()
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:147: error: cannot find symbol
+        int tx = getTarget() != null ? (int) getTarget().getX() : moveTargetX;
+                                             ^
+  symbol:   method getTarget()
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:148: error: cannot find symbol
+        int ty = getTarget() != null ? (int) getTarget().getY() : moveTargetY;
+                 ^
+  symbol:   method getTarget()
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:148: error: cannot find symbol
+        int ty = getTarget() != null ? (int) getTarget().getY() : moveTargetY;
+                                             ^
+  symbol:   method getTarget()
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:149: error: cannot find symbol
+        int tz = getTarget() != null ? (int) getTarget().getZ() : moveTargetZ;
+                 ^
+  symbol:   method getTarget()
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:149: error: cannot find symbol
+        int tz = getTarget() != null ? (int) getTarget().getZ() : moveTargetZ;
+                                             ^
+  symbol:   method getTarget()
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:150: error: cannot find symbol
+        Vec3 dir = new Vec3(tx - getX(), 0, tz - getZ()).normalize();
+                                 ^
+  symbol:   method getX()
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:150: error: cannot find symbol
+        Vec3 dir = new Vec3(tx - getX(), 0, tz - getZ()).normalize();
+                                                 ^
+  symbol:   method getZ()
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:151: error: cannot find symbol
+        BlockPos base = this.blockPosition().offset((int) Math.round(dir.x), 0, (int) Math.round(dir.z));
+                            ^
+  symbol: method blockPosition()
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:152: error: cannot find symbol
+        BlockPos[] candidates = { base, base.above(), ty > getY() + 2 ? this.blockPosition().above(2) : base };
+                                                           ^
+  symbol:   method getY()
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:152: error: cannot find symbol
+        BlockPos[] candidates = { base, base.above(), ty > getY() + 2 ? this.blockPosition().above(2) : base };
+                                                                            ^
+  symbol: method blockPosition()
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:154: error: cannot find symbol
+            var stateAt = this.level().getBlockState(pos);
+                              ^
+  symbol: method level()
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:158: error: cannot find symbol
+            if (stateAt.getDestroySpeed(this.level(), pos) < 0) continue; // unbreakable
+                                            ^
+  symbol: method level()
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:159: error: cannot find symbol
+            this.level().destroyBlock(pos, false, this);
+                ^
+  symbol: method level()
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:166: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:169: error: cannot find symbol
+        if (!this.level().isClientSide()) {
+                 ^
+  symbol: method level()
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:182: error: cannot find symbol
+            if (source.getEntity() instanceof IronGolem
+                                              ^
+  symbol:   class IronGolem
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:187: error: cannot find symbol
+        return super.hurt(source, amount);
+               ^
+  symbol:   variable super
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:190: error: method does not override or implement a method from a supertype
+    @Override public boolean fireImmune() {
+    ^
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:191: error: cannot find symbol
+        return state().perks.contains(Perk.FIRE_IMMUNITY) || super.fireImmune();
+                                                             ^
+  symbol:   variable super
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:195: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:197: error: cannot find symbol
+        boolean hit = super.doHurtTarget(target);
+                      ^
+  symbol:   variable super
+  location: class StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:200: error: cannot find symbol
+            p.disableShield(); // ADAPTER-NOTE: may need (boolean) arg or item-cooldown call in 26.x
+             ^
+  symbol:   method disableShield()
+  location: variable p of type Player
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerSpawner.java:38: error: cannot find symbol
+            stalker.moveTo(x + 0.5, y, z + 0.5, rand.nextFloat() * 360f, 0);
+                   ^
+  symbol:   method moveTo(double,int,double,float,int)
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerSpawner.java:39: error: incompatible types: StalkerEntity cannot be converted to Entity
+            level.addFreshEntity(stalker);
+                                 ^
+Note: C:\dev\TheStalker\src\main\java\co\goob\thestalker\TheStalkerClient.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+100 errors
+
+> Task :compileJava FAILED
+
+[Incubating] Problems report is available at: file:///C:/dev/TheStalker/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  Note: C:\dev\TheStalker\src\main\java\co\goob\thestalker\TheStalkerClient.java uses or overrides a deprecated API.
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:52: error: cannot find symbol
+          this.setPersistenceRequired(); // never despawn naturally
+              ^
+    symbol: method setPersistenceRequired()
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:67: error: cannot find symbol
+          this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(hp);
+              ^
+    symbol: method getAttribute(Holder<Attribute>)
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:68: error: cannot find symbol
+          this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(speed);
+              ^
+    symbol: method getAttribute(Holder<Attribute>)
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:69: error: cannot find symbol
+          this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(damage);
+              ^
+    symbol: method getAttribute(Holder<Attribute>)
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:70: error: cannot find symbol
+          this.setHealth((float) hp);
+              ^
+    symbol: method setHealth(float)
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:106: error: cannot find symbol
+          if (this.level().isClientSide()) return;
+                  ^
+    symbol: method level()
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:109: error: cannot find symbol
+          if (state().perks.contains(Perk.SWIFT_SWIM) && this.isInWater()) {
+                                                             ^
+    symbol: method isInWater()
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:110: error: cannot find symbol
+              Vec3 v = this.getDeltaMovement();
+                           ^
+    symbol: method getDeltaMovement()
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:111: error: cannot find symbol
+              this.setDeltaMovement(v.x * 1.35, v.y, v.z * 1.35); // ADAPTER-NOTE: or add a swim-speed attribute modifier
+                  ^
+    symbol: method setDeltaMovement(double,double,double)
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:115: error: cannot find symbol
+          if (this.position().distanceToSqr(lastPos) < 0.01) stuckTicks++; else stuckTicks = 0;
+                  ^
+    symbol: method position()
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:116: error: cannot find symbol
+          lastPos = this.position();
+                        ^
+    symbol: method position()
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:129: error: cannot find symbol
+              double d = this.distanceTo(target);
+                             ^
+    symbol: method distanceTo(LivingEntity)
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:130: error: cannot find symbol
+              if (d > 4 && d < 12 && this.hasLineOfSight(target)) {
+                                         ^
+    symbol: method hasLineOfSight(LivingEntity)
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:131: error: cannot find symbol
+                  Vec3 dir = target.position().subtract(this.position()).normalize();
+                                                            ^
+    symbol: method position()
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:132: error: cannot find symbol
+                  this.setDeltaMovement(dir.x * 1.2, 0.55, dir.z * 1.2);
+                      ^
+    symbol: method setDeltaMovement(double,double,double)
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:139: error: cannot find symbol
+              var pets = this.level().getEntitiesOfClass(LivingEntity.class,
+                             ^
+    symbol: method level()
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:140: error: cannot find symbol
+                      this.getBoundingBox().inflate(8),
+                          ^
+    symbol: method getBoundingBox()
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:151: error: cannot find symbol
+          BlockPos base = this.blockPosition().offset((int) Math.round(dir.x), 0, (int) Math.round(dir.z));
+                              ^
+    symbol: method blockPosition()
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:152: error: cannot find symbol
+          BlockPos[] candidates = { base, base.above(), ty > getY() + 2 ? this.blockPosition().above(2) : base };
+                                                                              ^
+    symbol: method blockPosition()
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:154: error: cannot find symbol
+              var stateAt = this.level().getBlockState(pos);
+                                ^
+    symbol: method level()
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:158: error: cannot find symbol
+              if (stateAt.getDestroySpeed(this.level(), pos) < 0) continue; // unbreakable
+                                              ^
+    symbol: method level()
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:159: error: cannot find symbol
+              this.level().destroyBlock(pos, false, this);
+                  ^
+    symbol: method level()
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:169: error: cannot find symbol
+          if (!this.level().isClientSide()) {
+                   ^
+    symbol: method level()
+  Note: Recompile with -Xlint:deprecation for details.
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:147: error: incompatible types: Entity cannot be converted to StalkerEntity
+          return e instanceof StalkerEntity s && s.isAlive() ? s : null;
+                 ^
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:83: error: incompatible types: StalkerEntity cannot be converted to Mob
+          this.goalSelector.addGoal(0, new FloatGoal(this));
+                                                     ^
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:84: error: incompatible types: StalkerEntity cannot be converted to PathfinderMob
+          this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, true));
+                                                           ^
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:86: error: incompatible types: StalkerEntity cannot be converted to Mob
+          this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 12.0f));
+                                                            ^
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:87: error: incompatible types: StalkerEntity cannot be converted to Mob
+          this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+                                                                ^
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerSpawner.java:39: error: incompatible types: StalkerEntity cannot be converted to Entity
+              level.addFreshEntity(stalker);
+                                   ^
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:24: error: cannot find symbol
+  import net.minecraft.world.entity.animal.IronGolem;
+                                          ^
+    symbol:   class IronGolem
+    location: package net.minecraft.world.entity.animal
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:26: error: cannot find symbol
+  import net.minecraft.world.entity.monster.Zombie;
+                                           ^
+    symbol:   class Zombie
+    location: package net.minecraft.world.entity.monster
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:50: error: cannot find symbol
+      public StalkerEntity(EntityType<? extends Zombie> type, Level level) {
+                                                ^
+    symbol:   class Zombie
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerHud.java:12: error: cannot find symbol
+  import net.minecraft.client.gui.GuiGraphics;
+                                 ^
+    symbol:   class GuiGraphics
+    location: package net.minecraft.client.gui
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerHud.java:23: error: cannot find symbol
+      public static void render(GuiGraphics g) {
+                                ^
+    symbol:   class GuiGraphics
+    location: class StalkerHud
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\TheStalkerClient.java:10: error: cannot find symbol
+  import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+                                                    ^
+    symbol:   class HudRenderCallback
+    location: package net.fabricmc.fabric.api.client.rendering.v1
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\TheStalkerMod.java:27: error: cannot find symbol
+  import net.minecraft.resources.ResourceLocation;
+                                ^
+    symbol:   class ResourceLocation
+    location: package net.minecraft.resources
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:156: error: cannot find symbol
+              ItemStack stack = TheStalkerMod.stackFor(itemId);
+                                ^
+    symbol:   variable TheStalkerMod
+    location: class Controller
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:180: error: cannot find symbol
+                  if (!s.isEmpty() && TheStalkerMod.itemId(s).equals(wanted)) {
+                                      ^
+    symbol:   variable TheStalkerMod
+    location: class Controller
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:58: error: cannot find symbol
+          return Zombie.createAttributes()
+                 ^
+    symbol:   variable Zombie
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:105: error: cannot find symbol
+          super.aiStep();
+          ^
+    symbol:   variable super
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:141: error: cannot find symbol
+                      e -> e instanceof IronGolem || (e instanceof TamableAnimal t && t.isTame()));
+                                        ^
+    symbol:   class IronGolem
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:182: error: cannot find symbol
+              if (source.getEntity() instanceof IronGolem
+                                                ^
+    symbol:   class IronGolem
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:187: error: cannot find symbol
+          return super.hurt(source, amount);
+                 ^
+    symbol:   variable super
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:191: error: cannot find symbol
+          return state().perks.contains(Perk.FIRE_IMMUNITY) || super.fireImmune();
+                                                               ^
+    symbol:   variable super
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:197: error: cannot find symbol
+          boolean hit = super.doHurtTarget(target);
+                        ^
+    symbol:   variable super
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:77: error: x has private access in ChunkPos
+              state.noteHabitChunk(player.chunkPosition().x, player.chunkPosition().z);
+                                                         ^
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:77: error: z has private access in ChunkPos
+              state.noteHabitChunk(player.chunkPosition().x, player.chunkPosition().z);
+                                                                                   ^
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:77: error: method does not override or implement a method from a supertype
+      @Override public boolean isSunSensitive() { return false; }        // ADAPTER-NOTE: method name may differ (isSunBurnTick / shouldBurnInDay)
+      ^
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:78: error: method does not override or implement a method from a supertype
+      @Override public boolean isBaby() { return false; }
+      ^
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:79: error: method does not override or implement a method from a supertype
+      @Override protected boolean convertsInWater() { return false; }
+      ^
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:81: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:103: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:166: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:190: error: method does not override or implement a method from a supertype
+      @Override public boolean fireImmune() {
+      ^
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:195: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:38: error: cannot find symbol
+  public class StalkerEntity extends Zombie {
+                                     ^
+    symbol: class Zombie
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:83: error: cannot find symbol
+          this.goalSelector.addGoal(0, new FloatGoal(this));
+              ^
+    symbol: variable goalSelector
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:84: error: cannot find symbol
+          this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, true));
+              ^
+    symbol: variable goalSelector
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:85: error: cannot find symbol
+          this.goalSelector.addGoal(3, new BrainMoveGoal());
+              ^
+    symbol: variable goalSelector
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:86: error: cannot find symbol
+          this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 12.0f));
+              ^
+    symbol: variable goalSelector
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:87: error: cannot find symbol
+          this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+              ^
+    symbol: variable goalSelector
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:138: error: cannot find symbol
+          if (state().perks.contains(Perk.PET_CLEAVER) && this.tickCount % 20 == 0) {
+                                                              ^
+    symbol: variable tickCount
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:82: error: cannot find symbol
+                  && stalker.distanceTo(player) < 32) {
+                            ^
+    symbol:   method distanceTo(ServerPlayer)
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:85: error: cannot find symbol
+              if (player.getY() - stalker.getY() > 5) state.ledger.note("TOWERED");
+                                         ^
+    symbol:   method getY()
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:99: error: cannot find symbol
+              @Override public boolean stalkerAlive() { return stalker != null && stalker.isAlive(); }
+                                                                                         ^
+    symbol:   method isAlive()
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:100: error: cannot find symbol
+              @Override public int stalkerX() { return stalker == null ? 0 : stalker.getBlockX(); }
+                                                                                    ^
+    symbol:   method getBlockX()
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:101: error: cannot find symbol
+              @Override public int stalkerY() { return stalker == null ? 0 : stalker.getBlockY(); }
+                                                                                    ^
+    symbol:   method getBlockY()
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:102: error: cannot find symbol
+              @Override public int stalkerZ() { return stalker == null ? 0 : stalker.getBlockZ(); }
+                                                                                    ^
+    symbol:   method getBlockZ()
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:104: error: cannot find symbol
+                  return stalker != null && player != null && stalker.hasLineOfSight(player)
+                                                                     ^
+    symbol:   method hasLineOfSight(ServerPlayer)
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:105: error: cannot find symbol
+                          && stalker.distanceTo(player) < 48;
+                                    ^
+    symbol:   method distanceTo(ServerPlayer)
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:112: error: cannot find symbol
+              stalker.discard();
+                     ^
+    symbol:   method discard()
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:121: error: cannot find symbol
+                  spawned.setCustomName(Component.literal(spec.name)); // nameplate = tier telegraph
+                         ^
+    symbol:   method setCustomName(MutableComponent)
+    location: variable spawned of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:122: error: cannot find symbol
+                  stalkerId = spawned.getUUID();
+                                     ^
+    symbol:   method getUUID()
+    location: variable spawned of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:132: error: cannot find symbol
+                  if (stalker.getTarget() == null) stalker.setTarget(player);
+                             ^
+    symbol:   method getTarget()
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:132: error: cannot find symbol
+                  if (stalker.getTarget() == null) stalker.setTarget(player);
+                                                          ^
+    symbol:   method setTarget(ServerPlayer)
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:133: error: cannot find symbol
+              } else if (stalker.getTarget() == player) {
+                                ^
+    symbol:   method getTarget()
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:134: error: cannot find symbol
+                  stalker.setTarget(null);
+                         ^
+    symbol:   method setTarget(<null>)
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:147: error: cannot find symbol
+          return e instanceof StalkerEntity s && s.isAlive() ? s : null;
+                                                  ^
+    symbol:   method isAlive()
+    location: variable s of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:159: error: cannot find symbol
+                          stalker.level(), stalker.getX(), stalker.getY() + 0.5, stalker.getZ(), stack));
+                                                                  ^
+    symbol:   method getY()
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:159: error: cannot find symbol
+                          stalker.level(), stalker.getX(), stalker.getY() + 0.5, stalker.getZ(), stack));
+                                 ^
+    symbol:   method level()
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:159: error: cannot find symbol
+                          stalker.level(), stalker.getX(), stalker.getY() + 0.5, stalker.getZ(), stack));
+                                                  ^
+    symbol:   method getX()
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:159: error: cannot find symbol
+                          stalker.level(), stalker.getX(), stalker.getY() + 0.5, stalker.getZ(), stack));
+                                                                                        ^
+    symbol:   method getZ()
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:158: error: cannot find symbol
+                  stalker.level().addFreshEntity(new ItemEntity(
+                         ^
+    symbol:   method level()
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:166: error: cannot find symbol
+          for (String line : brain.onStalkerDeath(stalker.level().getGameTime()))
+                                                         ^
+    symbol:   method level()
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:215: error: cannot find symbol
+          if (s != null) s.discard();
+                          ^
+    symbol:   method discard()
+    location: variable s of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:95: error: cannot find symbol
+              return hasMoveTarget && getTarget() == null;
+                                      ^
+    symbol:   method getTarget()
+    location: class StalkerEntity.BrainMoveGoal
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:98: error: cannot find symbol
+              getNavigation().moveTo(moveTargetX + 0.5, moveTargetY, moveTargetZ + 0.5, 1.0);
+              ^
+    symbol:   method getNavigation()
+    location: class StalkerEntity.BrainMoveGoal
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:122: error: cannot find symbol
+                  && stuckTicks > 40 && breakCooldown == 0 && (hasMoveTarget || getTarget() != null)) {
+                                                                                ^
+    symbol:   method getTarget()
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:127: error: cannot find symbol
+          LivingEntity target = getTarget();
+                                ^
+    symbol:   method getTarget()
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:147: error: cannot find symbol
+          int tx = getTarget() != null ? (int) getTarget().getX() : moveTargetX;
+                   ^
+    symbol:   method getTarget()
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:147: error: cannot find symbol
+          int tx = getTarget() != null ? (int) getTarget().getX() : moveTargetX;
+                                               ^
+    symbol:   method getTarget()
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:148: error: cannot find symbol
+          int ty = getTarget() != null ? (int) getTarget().getY() : moveTargetY;
+                   ^
+    symbol:   method getTarget()
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:148: error: cannot find symbol
+          int ty = getTarget() != null ? (int) getTarget().getY() : moveTargetY;
+                                               ^
+    symbol:   method getTarget()
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:149: error: cannot find symbol
+          int tz = getTarget() != null ? (int) getTarget().getZ() : moveTargetZ;
+                   ^
+    symbol:   method getTarget()
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:149: error: cannot find symbol
+          int tz = getTarget() != null ? (int) getTarget().getZ() : moveTargetZ;
+                                               ^
+    symbol:   method getTarget()
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:150: error: cannot find symbol
+          Vec3 dir = new Vec3(tx - getX(), 0, tz - getZ()).normalize();
+                                   ^
+    symbol:   method getX()
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:150: error: cannot find symbol
+          Vec3 dir = new Vec3(tx - getX(), 0, tz - getZ()).normalize();
+                                                   ^
+    symbol:   method getZ()
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:152: error: cannot find symbol
+          BlockPos[] candidates = { base, base.above(), ty > getY() + 2 ? this.blockPosition().above(2) : base };
+                                                             ^
+    symbol:   method getY()
+    location: class StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerEntity.java:200: error: cannot find symbol
+              p.disableShield(); // ADAPTER-NOTE: may need (boolean) arg or item-cooldown call in 26.x
+               ^
+    symbol:   method disableShield()
+    location: variable p of type Player
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerSpawner.java:38: error: cannot find symbol
+              stalker.moveTo(x + 0.5, y, z + 0.5, rand.nextFloat() * 360f, 0);
+                     ^
+    symbol:   method moveTo(double,int,double,float,int)
+    location: variable stalker of type StalkerEntity
+  100 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 24s
+1 actionable task: 1 executed
+EXIT=1

@@ -1,0 +1,29 @@
+
+> Configure project :
+Fabric Loom: 1.17.19
+
+> Task :compileJava FAILED
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\TheStalkerMod.java:138: error: variable id is already defined in method onInitialize()
+                        String id = StringArgumentType.getString(ctx, "id");
+                               ^
+1 error
+
+[Incubating] Problems report is available at: file:///C:/dev/TheStalker/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\TheStalkerMod.java:138: error: variable id is already defined in method onInitialize()
+                          String id = StringArgumentType.getString(ctx, "id");
+                                 ^
+  1 error
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 1s
+1 actionable task: 1 executed
+EXIT=1

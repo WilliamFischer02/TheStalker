@@ -35,7 +35,7 @@ public final class StalkerSpawner {
             StalkerEntity stalker = TheStalkerMod.STALKER.create(level, EntitySpawnReason.EVENT);
             // ADAPTER-NOTE: older signature is STALKER.create(level); pick whichever compiles.
             if (stalker == null) return null;
-            stalker.moveTo(x + 0.5, y, z + 0.5, rand.nextFloat() * 360f, 0);
+            stalker.snapTo(x + 0.5, y, z + 0.5, rand.nextFloat() * 360f, 0f); // 26.x: moveTo -> snapTo
             level.addFreshEntity(stalker);
             return stalker;
         }

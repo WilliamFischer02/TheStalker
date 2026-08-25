@@ -1,0 +1,67 @@
+
+> Configure project :
+Fabric Loom: 1.17.19
+
+> Task :compileJava FAILED
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:156: error: cannot find symbol
+            ItemStack stack = TheStalkerMod.stackFor(itemId);
+                              ^
+  symbol:   variable TheStalkerMod
+  location: class Controller
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:180: error: cannot find symbol
+                if (!s.isEmpty() && TheStalkerMod.itemId(s).equals(wanted)) {
+                                    ^
+  symbol:   variable TheStalkerMod
+  location: class Controller
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerSpawner.java:38: error: cannot find symbol
+            stalker.moveTo(x + 0.5, y, z + 0.5, rand.nextFloat() * 360f, 0);
+                   ^
+  symbol:   method moveTo(double,int,double,float,int)
+  location: variable stalker of type StalkerEntity
+C:\dev\TheStalker\src\main\java\co\goob\thestalker\TheStalkerMod.java:89: error: cannot find symbol
+                .requires(src -> src.hasPermission(2))
+                                    ^
+  symbol:   method hasPermission(int)
+  location: variable src of type CommandSourceStack
+Note: C:\dev\TheStalker\src\main\java\co\goob\thestalker\TheStalkerClient.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+4 errors
+
+[Incubating] Problems report is available at: file:///C:/dev/TheStalker/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  Note: C:\dev\TheStalker\src\main\java\co\goob\thestalker\TheStalkerClient.java uses or overrides a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:156: error: cannot find symbol
+              ItemStack stack = TheStalkerMod.stackFor(itemId);
+                                ^
+    symbol:   variable TheStalkerMod
+    location: class Controller
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\Controller.java:180: error: cannot find symbol
+                  if (!s.isEmpty() && TheStalkerMod.itemId(s).equals(wanted)) {
+                                      ^
+    symbol:   variable TheStalkerMod
+    location: class Controller
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\mc\StalkerSpawner.java:38: error: cannot find symbol
+              stalker.moveTo(x + 0.5, y, z + 0.5, rand.nextFloat() * 360f, 0);
+                     ^
+    symbol:   method moveTo(double,int,double,float,int)
+    location: variable stalker of type StalkerEntity
+  C:\dev\TheStalker\src\main\java\co\goob\thestalker\TheStalkerMod.java:89: error: cannot find symbol
+                  .requires(src -> src.hasPermission(2))
+                                      ^
+    symbol:   method hasPermission(int)
+    location: variable src of type CommandSourceStack
+  4 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 1s
+1 actionable task: 1 executed
+EXIT=1

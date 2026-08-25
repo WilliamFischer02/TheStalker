@@ -1,7 +1,9 @@
 plugins {
-    // Fabric's blog for 26.1 specifies Loom 1.15 + Gradle 9.4 + Java 25.
-    // CLAUDE-CODE: verify the current loom version at https://fabricmc.net/develop
-    id 'fabric-loom' version '1.15-SNAPSHOT'
+    // Loom 1.17.19 (latest stable in the 1.17 line) + Gradle 9.7.1 + Java 25.
+    // Fabric's own 26.1.1 template uses '1.17-SNAPSHOT'; pinned to the release
+    // for reproducibility. Override with -Ploom_version=... when targeting a
+    // Minecraft version that needs a different Loom.
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
     id 'maven-publish'
 }
 
@@ -10,21 +12,47 @@ group = project.maven_group
 
 base { archivesName = project.archives_base_name }
 
+// The dependency range written into fabric.mod.json. Defaults to "~<version>"
+// (that exact minor, e.g. ~26.1.1 accepts 26.1.1 only) so a jar built for one
+// version refuses to load on another instead of crashing confusingly.
+// tools/build-for.py sets this per target.
+ext.mcRange = project.findProperty('mc_range') ?: "~${project.minecraft_version}"
+
 repositories {
     mavenCentral()
+    maven {
+        name = 'Terraformers'   // Mod Menu
+        url = 'https://maven.terraformersmc.com/releases/'
+    }
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    // 26.1+ ships unobfuscated with Mojang's official names.
-    mappings loom.officialMojangMappings()
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // NO `mappings` line: 26.1+ ships unobfuscated, and Mojang publishes no
+    // client_mappings/server_mappings for it. loom.officialMojangMappings()
+    // fails with "Failed to find official mojang mappings for <ver>".
+    //
+    // Plain `implementation` (not `modImplementation`) for the same reason --
+    // there is nothing left to remap. Matches FabricMC/fabric-example-mod@26.1.1.
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    // compileOnly on purpose: Mod Menu is optional at runtime. See
+    // mc/ui/ModMenuIntegration for why that is safe.
+    compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
 processResources {
     inputs.property "version", project.version
-    filesMatching("fabric.mod.json") { expand "version": project.version }
+    inputs.property "mcRange", project.ext.mcRange
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version, "mc_range": project.ext.mcRange
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.compilerArgs << '-Xlint:deprecation'
 }
 
 java {
@@ -35,4 +63,27 @@ java {
 
 jar {
     from("LICENSE") { rename { "${it}_${project.base.archivesName.get()}" } }
+}
+
+/**
+ * Copies the built jar to dist/ under a version-stamped name, so building for
+ * several Minecraft versions leaves you with one clearly-labelled jar each
+ * instead of overwriting build/libs/thestalker-<modver>.jar every time.
+ */
+tasks.register('stampedJar', Copy) {
+    dependsOn tasks.named('build')
+    // No remapJar in the unobfuscated era (nothing to remap), so the plain
+    // `jar` output is the shippable artifact.
+    from layout.buildDirectory.file(
+            "libs/${project.archives_base_name}-${project.mod_version}.jar")
+    into layout.projectDirectory.dir('dist')
+    rename {
+        "${project.archives_base_name}-${project.mod_version}-mc${project.minecraft_version}.jar"
+    }
+    doLast {
+        println "[thestalker] built for Minecraft ${project.minecraft_version}"
+        println "[thestalker]   loader     ${project.loader_version}"
+        println "[thestalker]   fabric-api ${project.fabric_version}"
+        println "[thestalker]   mod range  ${project.ext.mcRange}"
+    }
 }

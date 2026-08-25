@@ -1,0 +1,173 @@
+{
+  "_comment": "Challenge variants. Each preset is a full set of knob values applied on top of rules.json/tiers.json -- those two stay the untouched base data. Copy this file to config/thestalker/presets.json to add your own; 'id' must be unique and CUSTOM is reserved. Percent knobs are multipliers against the tier table: health/damage/speed scale the stat, ping_percent scales the relocate interval (LOWER = it finds you sooner = harder).",
+  "presets": [
+    {
+      "id": "CLASSIC",
+      "name": "Classic",
+      "description": "The intended experience. Tuned per DESIGN.md.",
+      "settings": {
+        "health_percent": 100,
+        "damage_percent": 100,
+        "speed_percent": 100,
+        "ping_percent": 100,
+        "first_spawn_day": 3,
+        "starting_tier": 1,
+        "sneak_hide_radius": 20,
+        "grace_seconds": 10,
+        "spawn_min_distance": 60,
+        "spawn_max_distance": 110,
+        "steal_count": 2,
+        "theft_enabled": true,
+        "block_breaking_enabled": true,
+        "apex_ends_challenge": true,
+        "max_fall_blocks": 6,
+        "break_doors": true,
+        "retreat_health_percent": 25
+      }
+    },
+    {
+      "id": "ROOKIE",
+      "name": "Rookie",
+      "description": "Learn the loop. It hits softer, relocates slower, and never breaks your walls.",
+      "settings": {
+        "health_percent": 70,
+        "damage_percent": 70,
+        "speed_percent": 90,
+        "ping_percent": 150,
+        "first_spawn_day": 5,
+        "starting_tier": 1,
+        "sneak_hide_radius": 28,
+        "grace_seconds": 20,
+        "spawn_min_distance": 80,
+        "spawn_max_distance": 140,
+        "steal_count": 1,
+        "theft_enabled": true,
+        "block_breaking_enabled": false,
+        "apex_ends_challenge": true,
+        "max_fall_blocks": 4,
+        "break_doors": false,
+        "retreat_health_percent": 35
+      }
+    },
+    {
+      "id": "RELENTLESS",
+      "name": "Relentless",
+      "description": "It arrives sooner, finds you faster, and takes more when it wins.",
+      "settings": {
+        "health_percent": 130,
+        "damage_percent": 120,
+        "speed_percent": 110,
+        "ping_percent": 75,
+        "first_spawn_day": 2,
+        "starting_tier": 1,
+        "sneak_hide_radius": 16,
+        "grace_seconds": 8,
+        "spawn_min_distance": 50,
+        "spawn_max_distance": 90,
+        "steal_count": 3,
+        "theft_enabled": true,
+        "block_breaking_enabled": true,
+        "apex_ends_challenge": true,
+        "max_fall_blocks": 8,
+        "break_doors": true,
+        "retreat_health_percent": 20
+      }
+    },
+    {
+      "id": "NIGHTMARE",
+      "name": "Nightmare",
+      "description": "Day one. Barely any grace. Hiding buys you seconds, not minutes.",
+      "settings": {
+        "health_percent": 180,
+        "damage_percent": 160,
+        "speed_percent": 125,
+        "ping_percent": 55,
+        "first_spawn_day": 1,
+        "starting_tier": 1,
+        "sneak_hide_radius": 12,
+        "grace_seconds": 5,
+        "spawn_min_distance": 40,
+        "spawn_max_distance": 80,
+        "steal_count": 4,
+        "theft_enabled": true,
+        "block_breaking_enabled": true,
+        "apex_ends_challenge": true,
+        "max_fall_blocks": 12,
+        "break_doors": true,
+        "retreat_health_percent": 10
+      }
+    },
+    {
+      "id": "BOSS_RUSH",
+      "name": "Boss Rush",
+      "description": "Skip the early tiers and fight the monster you would have created. Starting tier applies to a fresh world or after /stalker reset.",
+      "settings": {
+        "health_percent": 100,
+        "damage_percent": 100,
+        "speed_percent": 100,
+        "ping_percent": 60,
+        "first_spawn_day": 0,
+        "starting_tier": 5,
+        "sneak_hide_radius": 20,
+        "grace_seconds": 10,
+        "spawn_min_distance": 60,
+        "spawn_max_distance": 110,
+        "steal_count": 2,
+        "theft_enabled": true,
+        "block_breaking_enabled": true,
+        "apex_ends_challenge": true,
+        "max_fall_blocks": 8,
+        "break_doors": true,
+        "retreat_health_percent": 25
+      }
+    },
+    {
+      "id": "SPEEDRUN",
+      "name": "Speedrun Pressure",
+      "description": "From day zero it never stops looking. Built to pressure a whole run without one-shotting you.",
+      "settings": {
+        "health_percent": 90,
+        "damage_percent": 100,
+        "speed_percent": 115,
+        "ping_percent": 70,
+        "first_spawn_day": 0,
+        "starting_tier": 1,
+        "sneak_hide_radius": 20,
+        "grace_seconds": 8,
+        "spawn_min_distance": 60,
+        "spawn_max_distance": 110,
+        "steal_count": 2,
+        "theft_enabled": true,
+        "block_breaking_enabled": true,
+        "apex_ends_challenge": true,
+        "max_fall_blocks": 10,
+        "break_doors": true,
+        "retreat_health_percent": 20
+      }
+    },
+    {
+      "id": "STALKER_ONLY",
+      "name": "No Theft",
+      "description": "Pure combat challenge. It never takes your items -- losing costs only time.",
+      "settings": {
+        "health_percent": 110,
+        "damage_percent": 110,
+        "speed_percent": 105,
+        "ping_percent": 90,
+        "first_spawn_day": 3,
+        "starting_tier": 1,
+        "sneak_hide_radius": 20,
+        "grace_seconds": 10,
+        "spawn_min_distance": 60,
+        "spawn_max_distance": 110,
+        "steal_count": 0,
+        "theft_enabled": false,
+        "block_breaking_enabled": true,
+        "apex_ends_challenge": true,
+        "max_fall_blocks": 6,
+        "break_doors": true,
+        "retreat_health_percent": 25
+      }
+    }
+  ]
+}
